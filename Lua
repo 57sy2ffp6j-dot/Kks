@@ -1,0 +1,34 @@
+-- Decoded & Analyzed Script: ATM / Slider Minigame Bypass
+-- Optimized for Roblox Exploit Execution
+
+local Players = game:GetService("Players")
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+local function bypassATMMinigame()
+    pcall(function()
+        -- 1. ค้นหาและปิดหน้าต่าง Minigame / UI แฮ็กตู้ ATM ใน PlayerGui
+        for _, gui in ipairs(playerGui:GetDescendants()) do
+            local name = gui.Name:lower()
+            if name:find("atm") or name:find("hack") or name:find("slider") or name:find("minigame") or name:find("blockspin") then
+                -- ลองปิดการมองเห็น หรือทำลาย GUI มินิเกมทิ้งเพื่อให้ระบบนับว่าผ่านทันที
+                if gui:IsA("ScreenGui") or gui:IsA("Frame") then
+                    gui.Enabled = false
+                    -- หรือใช้ gui:Destroy() หากต้องการลบออกไปเลย
+                end
+            end
+        end
+
+        -- 2. ค้นหาใน Workspace เผื่อตู้ ATM ใช้ Part หรือ Prompt เฉพาะตัว
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            local name = obj.Name:lower()
+            if name:find("atm") or name:find("slider") or name:find("blockspin") then
+                -- ตรวจสอบหา ProximityPrompt เพื่อจำลองการกดสำเร็จ
+                local prompt = obj:FindFirstChildWhichIsA("ProximityPrompt")
+                if prompt then
+                    fireproximityprompt(prompt)
+                end
+            end
+        end
+    end)
+end
